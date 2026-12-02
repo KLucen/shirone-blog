@@ -1,0 +1,10 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "whale-girl.moc3",
+		"Textures": [
+			"whale-girl.1024/texture_00.png"
+		],
+		"DisplayInfo": "whale-girl.cdi3.json"
+	}
+}

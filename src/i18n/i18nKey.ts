@@ -1,4 +1,10 @@
 enum I18nKey {
+	mascot = "mascot",
+	mascotForms = "mascotForms",
+	mascotChibi = "mascotChibi",
+	mascotWhaleGirl = "mascotWhaleGirl",
+	mascotMotion = "mascotMotion",
+	mascotLoadError = "mascotLoadError",
 	home = "home",
 	notFound = "notFound",
 	notFoundTitle = "notFoundTitle",

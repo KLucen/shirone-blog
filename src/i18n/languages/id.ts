@@ -2,6 +2,12 @@ import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
 export const id: Translation = {
+	[Key.mascot]: "Maskot Live2D",
+	[Key.mascotForms]: "Wujud maskot",
+	[Key.mascotChibi]: "Chibi",
+	[Key.mascotWhaleGirl]: "Gadis paus",
+	[Key.mascotMotion]: "Putar gerakan maskot",
+	[Key.mascotLoadError]: "Model Live2D gagal dimuat. Coba lagi.",
 	[Key.home]: "Beranda",
 	[Key.about]: "Tentang",
 	[Key.archive]: "Arsip",

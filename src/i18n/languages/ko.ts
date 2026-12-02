@@ -2,6 +2,13 @@ import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
 export const ko: Translation = {
+	[Key.mascot]: "Live2D 마스코트",
+	[Key.mascotForms]: "마스코트 모습",
+	[Key.mascotChibi]: "치비",
+	[Key.mascotWhaleGirl]: "고래 소녀",
+	[Key.mascotMotion]: "마스코트 동작 재생",
+	[Key.mascotLoadError]:
+		"Live2D 모델을 불러오지 못했습니다. 다시 시도해 주세요.",
 	[Key.home]: "홈",
 	[Key.about]: "소개",
 	[Key.archive]: "아카이브",

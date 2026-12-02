@@ -2,6 +2,13 @@ import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
 export const ja: Translation = {
+	[Key.mascot]: "Live2D マスコット",
+	[Key.mascotForms]: "マスコットの姿",
+	[Key.mascotChibi]: "ちびキャラ",
+	[Key.mascotWhaleGirl]: "クジラ娘",
+	[Key.mascotMotion]: "マスコットのモーションを再生",
+	[Key.mascotLoadError]:
+		"Live2D モデルを読み込めませんでした。もう一度お試しください。",
 	[Key.home]: "Home",
 	[Key.about]: "About",
 	[Key.archive]: "Archive",

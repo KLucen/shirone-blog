@@ -2,6 +2,12 @@ import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
 export const vi: Translation = {
+	[Key.mascot]: "Linh vật Live2D",
+	[Key.mascotForms]: "Hình dạng linh vật",
+	[Key.mascotChibi]: "Chibi",
+	[Key.mascotWhaleGirl]: "Cô gái cá voi",
+	[Key.mascotMotion]: "Phát chuyển động của linh vật",
+	[Key.mascotLoadError]: "Không thể tải mô hình Live2D. Vui lòng thử lại.",
 	[Key.home]: "Trang chủ",
 	[Key.about]: "Giới thiệu",
 	[Key.archive]: "Kho bài",

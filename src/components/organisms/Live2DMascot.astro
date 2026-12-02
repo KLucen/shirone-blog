@@ -1,0 +1,179 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+import { fabConfig } from "@/config";
+
+const fabOnRight = fabConfig.enable && fabConfig.align !== "start";
+const fabOffset = fabConfig.offset?.right ?? "var(--m3e-space-6)";
+const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
+---
+
+<shirone-live2d
+	id="live2d-widget"
+	data-root={url("/live2d-models/")}
+	data-load-error={i18n(I18nKey.mascotLoadError)}
+	data-mode="poster"
+	data-fab-on-right={fabOnRight ? "" : undefined}
+	style={fabOnRight ? `--mascot-fab-right: ${fabOffset}; --mascot-fab-width: ${fabWidth}` : undefined}
+	role="region"
+	aria-label={i18n(I18nKey.mascot)}
+>
+	<div id="live2d-content" data-content>
+		<div data-stage>
+			<img data-poster alt="" width="544" height="623" decoding="async" />
+			<canvas data-canvas aria-hidden="true"></canvas>
+			<button type="button" data-motion aria-label={i18n(I18nKey.mascotMotion)} hidden></button>
+		</div>
+		<div class="mascot-forms" role="group" aria-label={i18n(I18nKey.mascotForms)}>
+			<button type="button" class="m3-state-layer" data-form="chibi" aria-pressed="true" disabled>
+				{i18n(I18nKey.mascotChibi)}
+			</button>
+			<button type="button" class="m3-state-layer" data-form="whale-girl" aria-pressed="false" disabled>
+				{i18n(I18nKey.mascotWhaleGirl)}
+			</button>
+		</div>
+		<p role="status" data-status></p>
+	</div>
+	<button
+		type="button"
+		class="mascot-toggle m3-state-layer"
+		data-toggle
+		aria-label={i18n(I18nKey.mascot)}
+		aria-controls="live2d-content"
+		aria-expanded="true"
+		disabled
+	>
+		<Icon name="material-symbols:keyboard-arrow-down-rounded" aria-hidden="true" />
+		<Icon name="material-symbols:pets-rounded" aria-hidden="true" />
+	</button>
+</shirone-live2d>
+
+<script>
+	import { registerLive2DMascot } from "@utils/live2d-mascot";
+
+	registerLive2DMascot();
+</script>
+
+<style lang="stylus">
+	@import "../../styles/breakpoints.styl"
+
+	shirone-live2d
+		position: fixed
+		display: block
+		right: calc(var(--m3e-space-4) + env(safe-area-inset-right, 0px))
+		bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px))
+		z-index: 40
+		pointer-events: none
+
+	shirone-live2d:not([data-ready])
+		display: none
+
+	[data-stage]
+		position: relative
+		width: min(10rem, 31vw)
+		height: min(15rem, 34svh)
+		margin-inline: auto
+
+	@media (max-width: bp-lg - 1px)
+		shirone-live2d
+			bottom: calc(var(--m3e-space-4) + env(safe-area-inset-bottom, 0px))
+
+		shirone-live2d[data-fab-on-right]
+			right: calc(var(--mascot-fab-right) + var(--mascot-fab-width) + var(--m3e-space-2) + env(safe-area-inset-right, 0px))
+
+	@media (max-width: bp-sm - 1px)
+		[data-stage]
+			height: min(10.5rem, 26svh)
+
+	[data-poster], [data-canvas], [data-motion]
+		position: absolute
+		inset: 0
+		width: 100%
+		height: 100%
+
+	[data-poster]
+		object-fit: contain
+		object-position: center bottom
+
+	[data-motion]
+		-webkit-tap-highlight-color: transparent
+		border-radius: var(--shape-corner-m)
+		appearance: none
+		background: transparent
+		touch-action: manipulation
+		pointer-events: auto
+		cursor: pointer
+
+	shirone-live2d[data-mode="poster"] [data-canvas],
+	shirone-live2d[data-mode="live"] [data-poster]
+		visibility: hidden
+
+	.mascot-forms
+		display: flex
+		align-items: stretch
+		justify-content: center
+		gap: var(--m3e-space-1)
+		padding: var(--m3e-space-1)
+		padding-inline-end: calc(48px + 2 * var(--m3e-space-1))
+		margin-top: var(--m3e-space-1)
+		border-radius: var(--shape-corner-m)
+		background: var(--surface-container)
+		box-shadow: var(--m3e-elevation-2)
+
+	.mascot-forms button, .mascot-toggle
+		-webkit-tap-highlight-color: transparent
+		display: inline-grid
+		place-items: center
+		min-height: 48px
+		min-width: 48px
+		padding: 0 var(--m3e-space-2)
+		border-radius: var(--shape-corner-s)
+		font: var(--m3e-type-label-medium)
+		color: var(--on-surface)
+		background: var(--surface-container)
+		pointer-events: auto
+		touch-action: manipulation
+		user-select: none
+		cursor: pointer
+
+	.mascot-forms button[aria-pressed="true"]
+		color: var(--on-secondary-container)
+		background: var(--secondary-container)
+
+	[data-status]
+		position: absolute
+		right: 0
+		bottom: calc(100% + var(--m3e-space-2))
+		width: 100%
+		margin: 0
+		padding: var(--m3e-space-2)
+		border-radius: var(--shape-corner-s)
+		background: var(--error-container)
+		color: var(--on-error-container)
+		font: var(--m3e-type-label-medium)
+
+	[data-status]:empty
+		opacity: 0
+
+	.mascot-toggle
+		position: absolute
+		bottom: var(--m3e-space-1)
+		inset-inline-end: var(--m3e-space-1)
+		border-radius: var(--shape-corner-full)
+		font-size: 1.5rem
+
+	shirone-live2d[data-collapsed] .mascot-toggle
+		bottom: 0
+		inset-inline-end: 0
+		box-shadow: var(--m3e-elevation-2)
+
+	.mascot-toggle[aria-expanded="true"] :global(svg:nth-child(2)),
+	.mascot-toggle[aria-expanded="false"] :global(svg:first-child)
+		display: none
+
+	button:focus-visible
+		outline: 2px solid var(--primary)
+		outline-offset: 2px
+</style>

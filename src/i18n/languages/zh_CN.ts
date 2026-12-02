@@ -2,6 +2,12 @@ import Key from "../i18nKey-runtime.mjs";
 import type { Translation } from "../translation.ts";
 
 export const zh_CN: Translation = {
+	[Key.mascot]: "Live2D 看板娘",
+	[Key.mascotForms]: "看板娘形态",
+	[Key.mascotChibi]: "Q 版",
+	[Key.mascotWhaleGirl]: "鲸鱼娘",
+	[Key.mascotMotion]: "播放看板娘动作",
+	[Key.mascotLoadError]: "Live2D 模型加载失败，可再次尝试。",
 	[Key.home]: "主页",
 	[Key.about]: "关于",
 	[Key.archive]: "归档",
