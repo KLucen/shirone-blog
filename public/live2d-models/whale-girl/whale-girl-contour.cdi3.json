@@ -1,0 +1,850 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "ParamGroupFace",
+      "Name": "Angle X"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "ParamGroupFace",
+      "Name": "Angle Y"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "ParamGroupFace",
+      "Name": "Angle Z"
+    },
+    {
+      "Id": "ParamBodyAngleX",
+      "GroupId": "ParamGroupBody",
+      "Name": "Body Angle X"
+    },
+    {
+      "Id": "ParamBodyAngleY",
+      "GroupId": "ParamGroupBody",
+      "Name": "Body Angle Y"
+    },
+    {
+      "Id": "ParamBodyAngleZ",
+      "GroupId": "ParamGroupBody",
+      "Name": "Body Angle Z"
+    },
+    {
+      "Id": "ParamBodyLean",
+      "GroupId": "ParamGroupBody",
+      "Name": "Body Lean"
+    },
+    {
+      "Id": "ParamProportion",
+      "GroupId": "ParamGroupBody",
+      "Name": "Proportion (Chibi)"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Left Eye Open"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Right Eye Open"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "ParamGroupEyes",
+      "Name": "EyeBall X"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "ParamGroupEyes",
+      "Name": "EyeBall Y"
+    },
+    {
+      "Id": "ParamEyeBallForm",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye Jelly"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Left Brow Y"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Right Brow Y"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth Form"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth Open"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "ParamGroupBody",
+      "Name": "Breath"
+    },
+    {
+      "Id": "ParamEyeLSmile",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye L Smile"
+    },
+    {
+      "Id": "ParamEyeRSmile",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye R Smile"
+    },
+    {
+      "Id": "ParamEyeLForm",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye L Form"
+    },
+    {
+      "Id": "ParamEyeRForm",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye R Form"
+    },
+    {
+      "Id": "ParamEyeLSquint",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye L Squint"
+    },
+    {
+      "Id": "ParamEyeRSquint",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Eye R Squint"
+    },
+    {
+      "Id": "ParamEyeBallLX",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Left gaze X"
+    },
+    {
+      "Id": "ParamEyeBallLY",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Left gaze Y"
+    },
+    {
+      "Id": "ParamEyeBallRX",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Right gaze X"
+    },
+    {
+      "Id": "ParamEyeBallRY",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Right gaze Y"
+    },
+    {
+      "Id": "ParamEyeLBounce",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Eye L Bounce"
+    },
+    {
+      "Id": "ParamEyeRBounce",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Eye R Bounce"
+    },
+    {
+      "Id": "ParamBrowLX",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow L X"
+    },
+    {
+      "Id": "ParamBrowRX",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow R X"
+    },
+    {
+      "Id": "ParamBrowLAngle",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow L Angle"
+    },
+    {
+      "Id": "ParamBrowRAngle",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow R Angle"
+    },
+    {
+      "Id": "ParamBrowLForm",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow L Form"
+    },
+    {
+      "Id": "ParamBrowRForm",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Brow R Form"
+    },
+    {
+      "Id": "ParamBrowLSpring",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Brow L Spring"
+    },
+    {
+      "Id": "ParamBrowRSpring",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Brow R Spring"
+    },
+    {
+      "Id": "ParamA",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth A"
+    },
+    {
+      "Id": "ParamI",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth I"
+    },
+    {
+      "Id": "ParamU",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth U"
+    },
+    {
+      "Id": "ParamE",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth E"
+    },
+    {
+      "Id": "ParamO",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth O"
+    },
+    {
+      "Id": "ParamMouthX",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth X"
+    },
+    {
+      "Id": "ParamMouthPuckerWiden",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth Pucker / Widen"
+    },
+    {
+      "Id": "ParamMouthShrug",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth Shrug"
+    },
+    {
+      "Id": "ParamMouthPressLipOpen",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lips Press / Part"
+    },
+    {
+      "Id": "ParamMouthFunnel",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth Funnel"
+    },
+    {
+      "Id": "ParamMouthCornerL",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Left mouth corner"
+    },
+    {
+      "Id": "ParamMouthCornerR",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Right mouth corner"
+    },
+    {
+      "Id": "ParamMouthPuckerWidenL",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Left pucker / widen"
+    },
+    {
+      "Id": "ParamMouthPuckerWidenR",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Right pucker / widen"
+    },
+    {
+      "Id": "ParamCheekPuff",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Cheek Puff"
+    },
+    {
+      "Id": "ParamJawOpen",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Jaw Open"
+    },
+    {
+      "Id": "ParamMouthSpring",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Mouth Spring"
+    },
+    {
+      "Id": "ParamBustY",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Chest Y"
+    },
+    {
+      "Id": "ParamBustX",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Chest X"
+    },
+    {
+      "Id": "ParamArmLSwing",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Arm L Swing"
+    },
+    {
+      "Id": "ParamArmRSwing",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Arm R Swing"
+    },
+    {
+      "Id": "ParamCheek",
+      "GroupId": "ParamGroupFace",
+      "Name": "Cheek"
+    },
+    {
+      "Id": "ParamGloom",
+      "GroupId": "ParamGroupFace",
+      "Name": "Gloom"
+    },
+    {
+      "Id": "ParamHairBack3L1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 L Seg 1"
+    },
+    {
+      "Id": "ParamHairBack3L2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 L Seg 2"
+    },
+    {
+      "Id": "ParamHairBack3L3",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 L Seg 3"
+    },
+    {
+      "Id": "ParamHairBack3C1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 C Seg 1"
+    },
+    {
+      "Id": "ParamHairBack3C2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 C Seg 2"
+    },
+    {
+      "Id": "ParamHairBack3C3",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 C Seg 3"
+    },
+    {
+      "Id": "ParamHairBack3R1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 R Seg 1"
+    },
+    {
+      "Id": "ParamHairBack3R2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 R Seg 2"
+    },
+    {
+      "Id": "ParamHairBack3R3",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 R Seg 3"
+    },
+    {
+      "Id": "ParamHairBack3Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Back hair 3 Bounce"
+    },
+    {
+      "Id": "ParamHairFront6L1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 L Seg 1"
+    },
+    {
+      "Id": "ParamHairFront6L2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 L Seg 2"
+    },
+    {
+      "Id": "ParamHairFront6C1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 C Seg 1"
+    },
+    {
+      "Id": "ParamHairFront6C2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 C Seg 2"
+    },
+    {
+      "Id": "ParamHairFront6R1",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 R Seg 1"
+    },
+    {
+      "Id": "ParamHairFront6R2",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 R Seg 2"
+    },
+    {
+      "Id": "ParamHairFront6Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Front hair 6 Bounce"
+    },
+    {
+      "Id": "ParamHairAhoge71",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ahoge 7 Seg 1"
+    },
+    {
+      "Id": "ParamHairAhoge72",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ahoge 7 Seg 2"
+    },
+    {
+      "Id": "ParamHairAhoge7Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ahoge 7 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon41",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 1 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon42",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 1 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon43",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 1 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon4Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 1 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon51",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 2 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon52",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 2 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon53",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 2 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon5Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 2 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon71",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 3 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon72",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 3 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon73",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 3 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon7Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 3 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon81",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 4 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon82",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 4 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon83",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 4 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon8Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 4 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon91",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 5 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon92",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 5 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon93",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 5 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon9Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 5 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon101",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 6 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon102",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 6 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon103",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 6 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon10Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 6 Bounce"
+    },
+    {
+      "Id": "ParamClothRibbon111",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 7 Seg 1"
+    },
+    {
+      "Id": "ParamClothRibbon112",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 7 Seg 2"
+    },
+    {
+      "Id": "ParamClothRibbon113",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 7 Seg 3"
+    },
+    {
+      "Id": "ParamClothRibbon11Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Ribbon 7 Bounce"
+    },
+    {
+      "Id": "ParamPartAnimalTail11",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Tail 1 Seg 1"
+    },
+    {
+      "Id": "ParamPartAnimalTail12",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Tail 1 Seg 2"
+    },
+    {
+      "Id": "ParamPartAnimalTail13",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Tail 1 Seg 3"
+    },
+    {
+      "Id": "ParamPartAnimalTail1Y",
+      "GroupId": "ParamGroupPhysics",
+      "Name": "Tail 1 Bounce"
+    },
+    {
+      "Id": "ParamTailReveal",
+      "GroupId": "",
+      "Name": "Tail Reveal"
+    },
+    {
+      "Id": "ParamSkirtSway",
+      "GroupId": "",
+      "Name": "Skirt Sway"
+    }
+  ],
+  "ParameterGroups": [
+    {
+      "Id": "ParamGroupFace",
+      "GroupId": "",
+      "Name": "Face"
+    },
+    {
+      "Id": "ParamGroupEyes",
+      "GroupId": "",
+      "Name": "Eyes"
+    },
+    {
+      "Id": "ParamGroupBrows",
+      "GroupId": "",
+      "Name": "Brows"
+    },
+    {
+      "Id": "ParamGroupMouth",
+      "GroupId": "",
+      "Name": "Mouth"
+    },
+    {
+      "Id": "ParamGroupBody",
+      "GroupId": "",
+      "Name": "Body"
+    },
+    {
+      "Id": "ParamGroupPhysics",
+      "GroupId": "",
+      "Name": "Physics"
+    }
+  ],
+  "Parts": [
+    {
+      "Id": "PartHead",
+      "Name": "Head"
+    },
+    {
+      "Id": "PartHairBack",
+      "Name": "Back Hair"
+    },
+    {
+      "Id": "PartFace",
+      "Name": "Face"
+    },
+    {
+      "Id": "PartHairFront",
+      "Name": "Front Hair"
+    },
+    {
+      "Id": "PartHeadAccessories",
+      "Name": "Head Accessories"
+    },
+    {
+      "Id": "PartExtra",
+      "Name": "Extra"
+    },
+    {
+      "Id": "PartBody",
+      "Name": "Body"
+    },
+    {
+      "Id": "PartHeadAccessoriesPhysics",
+      "Name": "Head Accessories"
+    }
+  ],
+  "CombinedParameters": [
+    [
+      "ParamAngleX",
+      "ParamAngleY"
+    ],
+    [
+      "ParamBodyAngleX",
+      "ParamBodyAngleY"
+    ],
+    [
+      "ParamEyeBallX",
+      "ParamEyeBallY"
+    ],
+    [
+      "ParamEyeBallLX",
+      "ParamEyeBallLY"
+    ],
+    [
+      "ParamEyeBallRX",
+      "ParamEyeBallRY"
+    ]
+  ],
+  "Drawables": [
+    {
+      "Id": "ArtMeshFrontHair",
+      "Name": "front hair cowlick"
+    },
+    {
+      "Id": "ArtMeshHeadwearL",
+      "Name": "headwear bow l"
+    },
+    {
+      "Id": "ArtMeshHeadwearR",
+      "Name": "headwear bow r"
+    },
+    {
+      "Id": "ArtMeshHeadwear",
+      "Name": "headwear bonnet"
+    },
+    {
+      "Id": "ArtMeshHeadwearL2",
+      "Name": "headwear ornament l"
+    },
+    {
+      "Id": "ArtMeshHeadwearR2",
+      "Name": "headwear ornament r"
+    },
+    {
+      "Id": "ArtMeshFrontHair2",
+      "Name": "front hair fringe"
+    },
+    {
+      "Id": "ArtMeshFrontHairL",
+      "Name": "front hair side l"
+    },
+    {
+      "Id": "ArtMeshFrontHairR",
+      "Name": "front hair side r"
+    },
+    {
+      "Id": "ArtMeshEyeCloseR",
+      "Name": "eye close r"
+    },
+    {
+      "Id": "ArtMeshEyeCloseL",
+      "Name": "eye close l"
+    },
+    {
+      "Id": "ArtMeshEyebrowL",
+      "Name": "eyebrow l"
+    },
+    {
+      "Id": "ArtMeshEyebrowR",
+      "Name": "eyebrow r"
+    },
+    {
+      "Id": "ArtMeshEyelashL",
+      "Name": "eyelash upper l"
+    },
+    {
+      "Id": "ArtMeshEyelashR",
+      "Name": "eyelash upper r"
+    },
+    {
+      "Id": "ArtMeshEyelashL2",
+      "Name": "eyelash lower l"
+    },
+    {
+      "Id": "ArtMeshEyelashR2",
+      "Name": "eyelash lower r"
+    },
+    {
+      "Id": "ArtMeshIridesL",
+      "Name": "irides l"
+    },
+    {
+      "Id": "ArtMeshIridesR",
+      "Name": "irides r"
+    },
+    {
+      "Id": "ArtMeshEyewhiteL",
+      "Name": "eyewhite l"
+    },
+    {
+      "Id": "ArtMeshEyewhiteR",
+      "Name": "eyewhite r"
+    },
+    {
+      "Id": "ArtMeshMouth",
+      "Name": "mouth upper lip line"
+    },
+    {
+      "Id": "ArtMeshMouthOpen",
+      "Name": "mouth open"
+    },
+    {
+      "Id": "ArtMeshFace",
+      "Name": "face"
+    },
+    {
+      "Id": "ArtMeshNeckwear",
+      "Name": "neckwear bow"
+    },
+    {
+      "Id": "ArtMeshNeck",
+      "Name": "neck"
+    },
+    {
+      "Id": "ArtMeshHandwearL",
+      "Name": "handwear l"
+    },
+    {
+      "Id": "ArtMeshHandwearR",
+      "Name": "handwear r"
+    },
+    {
+      "Id": "ArtMeshHandwearL2",
+      "Name": "arm sleeve l"
+    },
+    {
+      "Id": "ArtMeshHandwearR2",
+      "Name": "arm sleeve r"
+    },
+    {
+      "Id": "ArtMeshBottomwearL",
+      "Name": "bottomwear skirt waist bow l"
+    },
+    {
+      "Id": "ArtMeshBottomwearR",
+      "Name": "bottomwear skirt waist bow r"
+    },
+    {
+      "Id": "ArtMeshBottomwear",
+      "Name": "bottomwear skirt apron"
+    },
+    {
+      "Id": "ArtMeshBottomwearL2",
+      "Name": "bottomwear skirt bow l"
+    },
+    {
+      "Id": "ArtMeshBottomwearR2",
+      "Name": "bottomwear skirt bow r"
+    },
+    {
+      "Id": "ArtMeshTopwear",
+      "Name": "topwear bodice"
+    },
+    {
+      "Id": "ArtMeshBottomwear2",
+      "Name": "bottomwear skirt outer"
+    },
+    {
+      "Id": "ArtMeshBottomwear3",
+      "Name": "bottomwear skirt blue panel"
+    },
+    {
+      "Id": "ArtMeshBottomwear4",
+      "Name": "bottomwear skirt white hem"
+    },
+    {
+      "Id": "ArtMeshLegwearL",
+      "Name": "legwear l"
+    },
+    {
+      "Id": "ArtMeshLegwearR",
+      "Name": "legwear r"
+    },
+    {
+      "Id": "ArtMeshBackHair",
+      "Name": "back hair roots"
+    },
+    {
+      "Id": "ArtMeshBackHairL",
+      "Name": "back hair l"
+    },
+    {
+      "Id": "ArtMeshBackHairR",
+      "Name": "back hair r"
+    },
+    {
+      "Id": "ArtMeshTail",
+      "Name": "tail whale"
+    }
+  ]
+}

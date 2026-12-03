@@ -112,6 +112,14 @@ export const whaleRig: MascotRig = {
 			yaw: 0.19 * aimX * (1 - turn) + 0.14 * turn,
 			pitch: 0.145 * aimY * (1 - turn) + 0.03 * turn,
 			roll: 0.006 * aimX + 0.018 * turn,
+			bodyAngles: [
+				2.8 * aimX * (1 - turn) + 5.4 * turn,
+				1.7 * aimY * (1 - turn) + 0.8 * turn,
+				0.38 * breath +
+					1.1 * aimX * (1 - turn) -
+					1.4 * anticipation +
+					4.2 * turn,
+			],
 			lean: 0.004 * breath - 0.005 * turn,
 			breath: 0.004 * breath,
 			gaze: [

@@ -1,4 +1,5 @@
 export type Point = readonly [number, number];
+export type MascotForm = "chibi" | "whale-girl";
 
 export type MeshRole = {
 	head?: number;
@@ -16,6 +17,7 @@ export type Pose = {
 	yaw: number;
 	pitch: number;
 	roll: number;
+	bodyAngles: readonly [x: number, y: number, z: number];
 	lean: number;
 	breath: number;
 	gaze: Point;

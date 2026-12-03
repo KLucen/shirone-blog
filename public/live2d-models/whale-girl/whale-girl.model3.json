@@ -1,10 +1,28 @@
 {
 	"Version": 3,
 	"FileReferences": {
-		"Moc": "whale-girl-detailed.moc3",
+		"Moc": "whale-girl-contour.moc3",
 		"Textures": [
-			"whale-girl-detailed.1024/texture_00.png"
+			"whale-girl-contour.2048/texture_00.png"
 		],
-		"DisplayInfo": "whale-girl-detailed.cdi3.json"
-	}
+		"Physics": "whale-girl-contour.physics3.json",
+		"DisplayInfo": "whale-girl-contour.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
 }

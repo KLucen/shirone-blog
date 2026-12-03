@@ -60,8 +60,10 @@ export async function createLive2DRenderer(
 	}
 
 	app.ticker.add(() => {
-		model?.update(app.ticker.deltaMS);
-		mascotMotion?.tick(app.ticker.deltaMS);
+		// Use the same clock for the gesture and Cubism physics after a slow frame.
+		const deltaMS = Math.min(app.ticker.deltaMS, 50);
+		mascotMotion?.tick(deltaMS);
+		model?.update(deltaMS);
 	});
 
 	return {

@@ -204,6 +204,14 @@ export const chibiRig: MascotRig = {
 			yaw: aimX * 0.258 * (1 - 0.68 * active) - 0.04 * active,
 			pitch: aimY * 0.17 * (1 - 0.72 * active) + nodAngle,
 			roll: -0.029 * aimX + 0.034 * active,
+			bodyAngles: [
+				3.6 * aimX * (1 - 0.8 * active) + 2.1 * active,
+				2.6 * aimY * (1 - 0.8 * active) + 25 * nodAngle,
+				0.55 * breath +
+					1.65 * aimX * (1 - active) +
+					4.8 * active +
+					12 * nodAngle,
+			],
 			lean: 0.008 * breath - 0.017 * active,
 			breath: 0.008 * breath,
 			gaze: [aimX * 0.0052, aimY * 0.0038],

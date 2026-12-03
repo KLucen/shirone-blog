@@ -1,9 +1,16 @@
 import type { Cubism4InternalModel } from "pixi-live2d-display/cubism4";
 import { chibiRig } from "./live2d-chibi-rig";
-import type { MeshRole, Point, Pose } from "./live2d-rig-types";
+import { attachNativeMascotMotion } from "./live2d-native-motion";
+import type {
+	MascotForm,
+	MascotRig,
+	MeshRole,
+	Point,
+	Pose,
+} from "./live2d-rig-types";
 import { whaleRig } from "./live2d-whale-rig";
 
-export type MascotForm = "chibi" | "whale-girl";
+export type { MascotForm } from "./live2d-rig-types";
 
 export type MascotMotion = {
 	floor: number;
@@ -114,11 +121,11 @@ function deform(
 	}
 }
 
-export function attachMascotMotion(
+function attachLegacyDeformation(
 	model: Cubism4InternalModel,
-	form: MascotForm,
-): MascotMotion {
-	const rig = form === "chibi" ? chibiRig : whaleRig;
+	rig: MascotRig,
+	getPose: () => Pose,
+): void {
 	const core = model.coreModel;
 	const meshes = model.getDrawableIDs().map((id, index) => ({
 		index,
@@ -127,20 +134,9 @@ export function attachMascotMotion(
 	}));
 	const originalDraw = model.draw.bind(model);
 	const originalOpacity = core.getDrawableOpacity.bind(core);
-	const target = [0, 0];
-	const aim: [number, number] = [0, 0];
-	let time = 0;
-	let gesture:
-		| { since: number; done: Promise<void>; finish: () => void }
-		| undefined;
-	let pose = rig.pose(0, -1, aim);
-
-	function stopGesture() {
-		gesture?.finish();
-		gesture = undefined;
-	}
 
 	model.draw = (gl) => {
+		const pose = getPose();
 		core.getDrawableOpacity = (index) => {
 			const role = meshes[index].role;
 			let opacity = originalOpacity(index);
@@ -168,6 +164,30 @@ export function attachMascotMotion(
 				core.getDrawableVertices(mesh.index).set(mesh.rest);
 		}
 	};
+}
+
+export function attachMascotMotion(
+	model: Cubism4InternalModel,
+	form: MascotForm,
+): MascotMotion {
+	const rig = form === "chibi" ? chibiRig : whaleRig;
+	const target = [0, 0];
+	const aim: [number, number] = [0, 0];
+	let time = 0;
+	let gesture:
+		| { since: number; done: Promise<void>; finish: () => void }
+		| undefined;
+	let pose = rig.pose(0, -1, aim);
+
+	function stopGesture() {
+		gesture?.finish();
+		gesture = undefined;
+	}
+
+	const getPose = () => pose;
+	if (!attachNativeMascotMotion(model, form, getPose)) {
+		attachLegacyDeformation(model, rig, getPose);
+	}
 
 	return {
 		floor: rig.floor,

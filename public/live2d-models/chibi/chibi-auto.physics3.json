@@ -1,0 +1,372 @@
+{
+  "Version": 3,
+  "Meta": {
+    "PhysicsSettingCount": 4,
+    "TotalInputCount": 8,
+    "TotalOutputCount": 6,
+    "VertexCount": 11,
+    "Fps": 60,
+    "EffectiveForces": {
+      "Gravity": {
+        "X": 0,
+        "Y": -1
+      },
+      "Wind": {
+        "X": 0,
+        "Y": 0
+      }
+    },
+    "PhysicsDictionary": [
+      {
+        "Id": "PhysicsChibiFrontHair",
+        "Name": "刘海和呆毛"
+      },
+      {
+        "Id": "PhysicsChibiBackHair",
+        "Name": "后发"
+      },
+      {
+        "Id": "PhysicsChibiSkirt",
+        "Name": "Skirt and apron"
+      },
+      {
+        "Id": "PhysicsChibiTail",
+        "Name": "鲸尾"
+      }
+    ]
+  },
+  "PhysicsSettings": [
+    {
+      "Id": "PhysicsChibiFrontHair",
+      "Input": [
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamAngleX"
+          },
+          "Weight": 68,
+          "Type": "X",
+          "Reflect": false
+        },
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamBodyAngleZ"
+          },
+          "Weight": 32,
+          "Type": "X",
+          "Reflect": false
+        }
+      ],
+      "Output": [
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairAhoge71"
+          },
+          "VertexIndex": 1,
+          "Scale": 2.4779999999999998,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        }
+      ],
+      "Vertices": [
+        {
+          "Position": {
+            "X": 0,
+            "Y": 0
+          },
+          "Mobility": 1,
+          "Delay": 1,
+          "Acceleration": 1,
+          "Radius": 0
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 3.2
+          },
+          "Mobility": 0.83,
+          "Delay": 1.18,
+          "Acceleration": 2.4,
+          "Radius": 3.2
+        }
+      ],
+      "Normalization": {
+        "Position": {
+          "Minimum": -4.15,
+          "Default": 0,
+          "Maximum": 4.15
+        },
+        "Angle": {
+          "Minimum": -30,
+          "Default": 0,
+          "Maximum": 30
+        }
+      }
+    },
+    {
+      "Id": "PhysicsChibiBackHair",
+      "Input": [
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamAngleX"
+          },
+          "Weight": 34,
+          "Type": "X",
+          "Reflect": false
+        },
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamBodyAngleZ"
+          },
+          "Weight": 66,
+          "Type": "X",
+          "Reflect": false
+        }
+      ],
+      "Output": [
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairBack5C1"
+          },
+          "VertexIndex": 2,
+          "Scale": 1.2398399999999998,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairBack5L1"
+          },
+          "VertexIndex": 2,
+          "Scale": 1.053864,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairBack5R1"
+          },
+          "VertexIndex": 2,
+          "Scale": 1.053864,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        }
+      ],
+      "Vertices": [
+        {
+          "Position": {
+            "X": 0,
+            "Y": 0
+          },
+          "Mobility": 1,
+          "Delay": 1,
+          "Acceleration": 1,
+          "Radius": 0
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 3.8
+          },
+          "Mobility": 0.84,
+          "Delay": 1.04,
+          "Acceleration": 1.9,
+          "Radius": 3.8
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 9.3
+          },
+          "Mobility": 0.86,
+          "Delay": 0.96,
+          "Acceleration": 1.3,
+          "Radius": 5.5
+        }
+      ],
+      "Normalization": {
+        "Position": {
+          "Minimum": -4,
+          "Default": 0,
+          "Maximum": 4
+        },
+        "Angle": {
+          "Minimum": -30,
+          "Default": 0,
+          "Maximum": 30
+        }
+      }
+    },
+    {
+      "Id": "PhysicsChibiSkirt",
+      "Input": [
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamAngleX"
+          },
+          "Weight": 24,
+          "Type": "X",
+          "Reflect": false
+        },
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamBodyAngleZ"
+          },
+          "Weight": 76,
+          "Type": "X",
+          "Reflect": false
+        }
+      ],
+      "Output": [
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamSkirtSway"
+          },
+          "VertexIndex": 1,
+          "Scale": 1.6,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        }
+      ],
+      "Vertices": [
+        {
+          "Position": {
+            "X": 0,
+            "Y": 0
+          },
+          "Mobility": 1,
+          "Delay": 1,
+          "Acceleration": 1,
+          "Radius": 0
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 3.2
+          },
+          "Mobility": 0.86,
+          "Delay": 1.3,
+          "Acceleration": 1.72,
+          "Radius": 3.2
+        }
+      ],
+      "Normalization": {
+        "Position": {
+          "Minimum": -4.15,
+          "Default": 0,
+          "Maximum": 4.15
+        },
+        "Angle": {
+          "Minimum": -30,
+          "Default": 0,
+          "Maximum": 30
+        }
+      }
+    },
+    {
+      "Id": "PhysicsChibiTail",
+      "Input": [
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamAngleX"
+          },
+          "Weight": 18,
+          "Type": "X",
+          "Reflect": false
+        },
+        {
+          "Source": {
+            "Target": "Parameter",
+            "Id": "ParamBodyAngleZ"
+          },
+          "Weight": 82,
+          "Type": "X",
+          "Reflect": false
+        }
+      ],
+      "Output": [
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamPartAnimalTail11"
+          },
+          "VertexIndex": 3,
+          "Scale": 1.1475,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        }
+      ],
+      "Vertices": [
+        {
+          "Position": {
+            "X": 0,
+            "Y": 0
+          },
+          "Mobility": 1,
+          "Delay": 1,
+          "Acceleration": 1,
+          "Radius": 0
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 5.4
+          },
+          "Mobility": 0.8,
+          "Delay": 1.24,
+          "Acceleration": 1.35,
+          "Radius": 5.4
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 11.7
+          },
+          "Mobility": 0.88,
+          "Delay": 1.12,
+          "Acceleration": 1.1,
+          "Radius": 6.3
+        },
+        {
+          "Position": {
+            "X": 0,
+            "Y": 18.5
+          },
+          "Mobility": 0.87,
+          "Delay": 0.96,
+          "Acceleration": 1.35,
+          "Radius": 6.8
+        }
+      ],
+      "Normalization": {
+        "Position": {
+          "Minimum": -4.2,
+          "Default": 0,
+          "Maximum": 4.2
+        },
+        "Angle": {
+          "Minimum": -30,
+          "Default": 0,
+          "Maximum": 30
+        }
+      }
+    }
+  ]
+}

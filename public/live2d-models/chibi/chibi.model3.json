@@ -1,10 +1,28 @@
 {
 	"Version": 3,
 	"FileReferences": {
-		"Moc": "chibi-detailed.moc3",
+		"Moc": "chibi-auto.moc3",
 		"Textures": [
-			"chibi-detailed.1024/texture_00.png"
+			"chibi-auto.2048/texture_00.png"
 		],
-		"DisplayInfo": "chibi-detailed.cdi3.json"
-	}
+		"Physics": "chibi-auto.physics3.json",
+		"DisplayInfo": "chibi-auto.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
 }
