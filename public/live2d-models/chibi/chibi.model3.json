@@ -1,10 +1,10 @@
 {
 	"Version": 3,
 	"FileReferences": {
-		"Moc": "chibi.moc3",
+		"Moc": "chibi-detailed.moc3",
 		"Textures": [
-			"chibi.1024/texture_00.png"
+			"chibi-detailed.1024/texture_00.png"
 		],
-		"DisplayInfo": "chibi.cdi3.json"
+		"DisplayInfo": "chibi-detailed.cdi3.json"
 	}
 }

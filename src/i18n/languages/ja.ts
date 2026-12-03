@@ -6,7 +6,8 @@ export const ja: Translation = {
 	[Key.mascotForms]: "マスコットの姿",
 	[Key.mascotChibi]: "ちびキャラ",
 	[Key.mascotWhaleGirl]: "クジラ娘",
-	[Key.mascotMotion]: "マスコットのモーションを再生",
+	[Key.mascotChooseForm]: "マスコットの姿を選択",
+	[Key.mascotHide]: "マスコットを隠す",
 	[Key.mascotLoadError]:
 		"Live2D モデルを読み込めませんでした。もう一度お試しください。",
 	[Key.home]: "Home",

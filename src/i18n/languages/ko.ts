@@ -6,7 +6,8 @@ export const ko: Translation = {
 	[Key.mascotForms]: "마스코트 모습",
 	[Key.mascotChibi]: "치비",
 	[Key.mascotWhaleGirl]: "고래 소녀",
-	[Key.mascotMotion]: "마스코트 동작 재생",
+	[Key.mascotChooseForm]: "마스코트 모습 선택",
+	[Key.mascotHide]: "마스코트 숨기기",
 	[Key.mascotLoadError]:
 		"Live2D 모델을 불러오지 못했습니다. 다시 시도해 주세요.",
 	[Key.home]: "홈",

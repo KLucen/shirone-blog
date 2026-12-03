@@ -6,7 +6,8 @@ export const es: Translation = {
 	[Key.mascotForms]: "Forma de la mascota",
 	[Key.mascotChibi]: "Chibi",
 	[Key.mascotWhaleGirl]: "Chica ballena",
-	[Key.mascotMotion]: "Reproducir el movimiento de la mascota",
+	[Key.mascotChooseForm]: "Elegir forma de la mascota",
+	[Key.mascotHide]: "Ocultar mascota",
 	[Key.mascotLoadError]:
 		"No se pudo cargar el modelo Live2D. Inténtalo de nuevo.",
 	[Key.home]: "Inicio",

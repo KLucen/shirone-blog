@@ -24,30 +24,42 @@ const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
 		<div data-stage>
 			<img data-poster alt="" width="544" height="623" decoding="async" />
 			<canvas data-canvas aria-hidden="true"></canvas>
-			<button type="button" data-motion aria-label={i18n(I18nKey.mascotMotion)} hidden></button>
+			<button
+				type="button"
+				data-motion
+				aria-label={i18n(I18nKey.mascotChooseForm)}
+				aria-controls="live2d-forms"
+				aria-expanded="false"
+				disabled
+			></button>
 		</div>
-		<div class="mascot-forms" role="group" aria-label={i18n(I18nKey.mascotForms)}>
-			<button type="button" class="m3-state-layer" data-form="chibi" aria-pressed="true" disabled>
-				{i18n(I18nKey.mascotChibi)}
-			</button>
-			<button type="button" class="m3-state-layer" data-form="whale-girl" aria-pressed="false" disabled>
-				{i18n(I18nKey.mascotWhaleGirl)}
-			</button>
+		<div class="mascot-popup">
+			<p role="status" data-status></p>
+			<div
+				id="live2d-forms"
+				class="mascot-forms"
+				data-forms
+				role="group"
+				aria-label={i18n(I18nKey.mascotForms)}
+				inert
+			>
+				<button type="button" class="m3-state-layer" data-form="chibi" aria-pressed="true">
+					{i18n(I18nKey.mascotChibi)}
+				</button>
+				<button type="button" class="m3-state-layer" data-form="whale-girl" aria-pressed="false">
+					{i18n(I18nKey.mascotWhaleGirl)}
+				</button>
+				<button
+					type="button"
+					class="m3-state-layer"
+					data-collapse
+					aria-label={i18n(I18nKey.mascotHide)}
+				>
+					<Icon name="material-symbols:keyboard-arrow-down-rounded" aria-hidden="true" />
+				</button>
+			</div>
 		</div>
-		<p role="status" data-status></p>
 	</div>
-	<button
-		type="button"
-		class="mascot-toggle m3-state-layer"
-		data-toggle
-		aria-label={i18n(I18nKey.mascot)}
-		aria-controls="live2d-content"
-		aria-expanded="true"
-		disabled
-	>
-		<Icon name="material-symbols:keyboard-arrow-down-rounded" aria-hidden="true" />
-		<Icon name="material-symbols:pets-rounded" aria-hidden="true" />
-	</button>
 </shirone-live2d>
 
 <script>
@@ -84,8 +96,11 @@ const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
 			right: calc(var(--mascot-fab-right) + var(--mascot-fab-width) + var(--m3e-space-2) + env(safe-area-inset-right, 0px))
 
 	@media (max-width: bp-sm - 1px)
+		shirone-live2d
+			bottom: calc(6rem + env(safe-area-inset-bottom, 0px))
+
 		[data-stage]
-			height: min(10.5rem, 26svh)
+			height: min(10.5rem, 24svh)
 
 	[data-poster], [data-canvas], [data-motion]
 		position: absolute
@@ -110,19 +125,45 @@ const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
 	shirone-live2d[data-mode="live"] [data-poster]
 		visibility: hidden
 
+	.mascot-popup
+		position: absolute
+		inset-inline-end: 0
+		bottom: calc(100% + var(--m3e-space-2))
+		width: max-content
+		max-width: min(16rem, 55vw)
+
 	.mascot-forms
 		display: flex
 		align-items: stretch
-		justify-content: center
+		flex-wrap: wrap
 		gap: var(--m3e-space-1)
 		padding: var(--m3e-space-1)
-		padding-inline-end: calc(48px + 2 * var(--m3e-space-1))
-		margin-top: var(--m3e-space-1)
 		border-radius: var(--shape-corner-m)
 		background: var(--surface-container)
 		box-shadow: var(--m3e-elevation-2)
+		opacity: 1
+		transform: translateY(0) scale(1)
+		transform-origin: bottom right
+		visibility: visible
+		transition: opacity var(--m3e-duration-short) var(--m3e-easing-emphasized-decelerate),
+			transform var(--m3e-duration-short) var(--m3e-easing-emphasized-decelerate),
+			visibility 0s
 
-	.mascot-forms button, .mascot-toggle
+	.mascot-forms[inert]
+		opacity: 0
+		transform: translateY(var(--m3e-space-1)) scale(0.96)
+		visibility: hidden
+		transition-delay: 0s, 0s, var(--m3e-duration-short)
+
+	shirone-live2d[data-immediate-panel] .mascot-forms,
+	:global(html.motion-reduced) .mascot-forms
+		transition: none
+
+	@media (prefers-reduced-motion: reduce)
+		.mascot-forms
+			transition: none
+
+	.mascot-forms button
 		-webkit-tap-highlight-color: transparent
 		display: inline-grid
 		place-items: center
@@ -143,11 +184,7 @@ const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
 		background: var(--secondary-container)
 
 	[data-status]
-		position: absolute
-		right: 0
-		bottom: calc(100% + var(--m3e-space-2))
-		width: 100%
-		margin: 0
+		margin: 0 0 var(--m3e-space-1)
 		padding: var(--m3e-space-2)
 		border-radius: var(--shape-corner-s)
 		background: var(--error-container)
@@ -155,23 +192,18 @@ const fabWidth = fabConfig.size === "small" ? "2.5rem" : "3.5rem";
 		font: var(--m3e-type-label-medium)
 
 	[data-status]:empty
-		opacity: 0
-
-	.mascot-toggle
 		position: absolute
-		bottom: var(--m3e-space-1)
-		inset-inline-end: var(--m3e-space-1)
+		width: 1px
+		height: 1px
+		padding: 0
+		clip-path: inset(50%)
+
+	.mascot-forms [data-collapse]
 		border-radius: var(--shape-corner-full)
-		font-size: 1.5rem
 
-	shirone-live2d[data-collapsed] .mascot-toggle
-		bottom: 0
-		inset-inline-end: 0
-		box-shadow: var(--m3e-elevation-2)
-
-	.mascot-toggle[aria-expanded="true"] :global(svg:nth-child(2)),
-	.mascot-toggle[aria-expanded="false"] :global(svg:first-child)
-		display: none
+	[data-collapse] :global(svg)
+		width: 1.5rem
+		height: 1.5rem
 
 	button:focus-visible
 		outline: 2px solid var(--primary)
