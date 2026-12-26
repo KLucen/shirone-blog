@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
+import { readdir, realpath, unlink } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AstroIntegration } from "astro";
-import type { ResolvedUmamiOptions } from "../config/umamiConfig.ts";
 import {
 	expressiveCodeShared,
 	IMAGE_ENDPOINT_ROUTE,
@@ -18,6 +18,7 @@ import {
 	TRAILING_SLASH,
 	viteBuildShared,
 } from "../config/integrationsConfig.ts";
+import type { ResolvedUmamiOptions } from "../config/umamiConfig.ts";
 import { shironesFallbackResolver } from "./fallback-resolver.ts";
 import { buildFontDeclarations } from "./fonts.ts";
 import {
@@ -154,6 +155,7 @@ function createMusicSidebarPlugin(
  */
 export function shirones(options: ShironesOptions = {}): AstroIntegration {
 	let paths: ResolvedShironesPaths;
+	let publicDir: string;
 	// Mutable holder shared by config:setup (which builds the registry) and
 	// server:setup (which rebuilds it when an override file changes in dev).
 	const registryRef: OverrideRegistryRef = { overrides: new Map() };
@@ -170,6 +172,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 				logger,
 			}) => {
 				paths = resolvePaths(options, config.root, import.meta.url);
+				publicDir = fileURLToPath(config.publicDir);
 
 				logger.info(
 					`${paths.isThemeRepo ? "theme repository" : "installed package"} mode | content: ${paths.contentDir}`,
@@ -401,6 +404,24 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 			},
 
 			"astro:server:setup": ({ server }) => {
+				// info.json is scanner input and may contain an album password.
+				server.middlewares.use((req, res, next) => {
+					let pathname: string;
+					try {
+						pathname = decodeURIComponent(
+							new URL(req.url ?? "/", "http://localhost").pathname,
+						);
+					} catch {
+						return next();
+					}
+					if (/\/images\/albums\/[^/]+\/info\.json$/i.test(pathname)) {
+						res.statusCode = 404;
+						res.end();
+						return;
+					}
+					next();
+				});
+
 				// Editing a config file must invalidate the Node-side bundle
 				// cache in every mode.
 				server.watcher.on("all", (_event, file) => {
@@ -429,6 +450,26 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 			},
 
 			"astro:build:done": async ({ dir, logger }) => {
+				// Vite copies public/ verbatim. Remove only generated album manifests,
+				// before indexing, in both theme-repo and installed-package builds.
+				const output = join(fileURLToPath(dir), "images", "albums");
+				const source = join(publicDir, "images", "albums");
+				if (existsSync(output)) {
+					if (
+						existsSync(source) &&
+						(await realpath(output)) === (await realpath(source))
+					) {
+						throw new Error(
+							"Album build output must be separate from public assets",
+						);
+					}
+					for (const entry of await readdir(output, { withFileTypes: true })) {
+						if (!entry.isDirectory()) continue;
+						const file = join(output, entry.name, "info.json");
+						if (existsSync(file)) await unlink(file);
+					}
+				}
+
 				// The theme's own repository keeps its `pagefind --site dist` CLI
 				// build step, which honours the repository's `pagefind.yml`
 				// (workers, exclusions, ...). Indexing here as well would build
@@ -523,11 +564,12 @@ async function createBundledIntegrations(
 	 * 没有 `shareUrl` 就没有可读的分享端点，注入运行时只会白白多一份脚本。
 	 */
 	const shareUrl = options.umamiOptions?.shareUrl;
-	const oddmiscIntegration = options.umamiEnabled && shareUrl
-		? (await import("oddmisc/astro")).oddmisc({
-				umami: { shareUrl },
-			})
-		: null;
+	const oddmiscIntegration =
+		options.umamiEnabled && shareUrl
+			? (await import("oddmisc/astro")).oddmisc({
+					umami: { shareUrl },
+				})
+			: null;
 
 	const ecModule = await loadConfigModule(
 		paths,

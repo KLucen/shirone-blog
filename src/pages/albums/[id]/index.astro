@@ -9,10 +9,12 @@ import { findAlbum, scanAllAlbums } from "@utils/album-scanner";
 import { encryptProtectedContent } from "@utils/password-protection";
 import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
+import { albumsConfig } from "@/config/albumsConfig";
 import type { AlbumGroup } from "@/types/album";
 import type { ProtectedPayload } from "@/types/protectedContent";
 
 export function getStaticPaths() {
+	if (!albumsConfig.enable) return [];
 	return scanAllAlbums().map((album) => ({
 		params: { id: album.id },
 		props: { album },

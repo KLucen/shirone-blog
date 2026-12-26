@@ -1,4 +1,27 @@
 import { expect, test } from "@playwright/test";
+import { scanAllAlbums } from "../../src/utils/album-scanner";
+
+test("仅供构建使用的相册清单不作为静态资源提供", async ({ request }) => {
+	const [album] = scanAllAlbums();
+	if (!album) return test.skip(true, "当前测试内容没有相册");
+	const response = await request.get(
+		`/images/albums/${encodeURIComponent(album.id)}/info.json`,
+	);
+	expect(response.status()).toBe(404);
+});
+
+test("当前内容的可见相册可从列表进入详情", async ({ page }) => {
+	const album = scanAllAlbums().find((item) => !item.hidden && !item.password);
+	if (!album) return test.skip(true, "当前测试内容没有公开相册");
+	await page.goto("/albums/");
+	const path = `/albums/${encodeURIComponent(album.id)}/`;
+	await page
+		.getByRole("link", { name: album.title, exact: true })
+		.first()
+		.click();
+	await expect(page).toHaveURL(new URL(path, page.url()).href);
+	await expect(page.locator(".album-detail")).toContainText(album.title);
+});
 
 test.describe("相册页响应式滚动", () => {
 	test("从手机视口切换到桌面视口后仍可滚动", async ({ page }) => {
