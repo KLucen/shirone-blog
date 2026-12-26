@@ -1,12 +1,78 @@
 import { defineCollection } from "astro:content";
+import type { CollectionConfig } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+
+// Keep the concrete Zod shapes when emitting declarations one file at a time.
+// A generic ZodType would hide schema.shape and the input types before defaults.
+type WithDefault<T extends z.ZodType> = z.ZodDefault<z.ZodOptional<T>>;
+type DefaultText = WithDefault<z.ZodString>;
+type DefaultFlag = WithDefault<z.ZodBoolean>;
+type Tags = WithDefault<z.ZodArray<z.ZodString>>;
+type PostLicense = z.ZodUnion<
+	readonly [
+		z.ZodLiteral<false>,
+		z.ZodObject<{ author: DefaultText; name: DefaultText; url: DefaultText }>,
+	]
+>;
+type PostPassword = z.ZodPipe<
+	z.ZodUnion<readonly [z.ZodString, z.ZodNumber]>,
+	z.ZodTransform<string, string | number>
+>;
+type PostFields = {
+	title: z.ZodString;
+	published: z.ZodDate;
+	publishedAt: z.ZodOptional<z.ZodDate>;
+	updated: z.ZodOptional<z.ZodDate>;
+	updatedAt: z.ZodOptional<z.ZodDate>;
+	pinned: DefaultFlag;
+	draft: DefaultFlag;
+	comment: DefaultFlag;
+	description: DefaultText;
+	image: DefaultText;
+	tags: Tags;
+	category: z.ZodDefault<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+	series: z.ZodPipe<DefaultText, z.ZodTransform<string, string>>;
+	seriesOrder: z.ZodOptional<z.ZodNumber>;
+	lang: DefaultText;
+	license: z.ZodOptional<PostLicense>;
+	encrypted: DefaultFlag;
+	password: z.ZodOptional<PostPassword>;
+	passwordHint: DefaultText;
+	hideHomeContent: DefaultFlag;
+	alias: z.ZodOptional<z.ZodString>;
+	permalink: z.ZodOptional<z.ZodString>;
+	prevUrl: z.ZodOptional<z.ZodString>;
+	nextUrl: z.ZodOptional<z.ZodString>;
+	prevTitle: z.ZodDefault<z.ZodString>;
+	prevSlug: z.ZodDefault<z.ZodString>;
+	nextTitle: z.ZodDefault<z.ZodString>;
+	nextSlug: z.ZodDefault<z.ZodString>;
+};
+type MomentFields = {
+	published: z.ZodDate;
+	pinned: DefaultFlag;
+	location: DefaultText;
+	mood: DefaultText;
+	tags: Tags;
+	images: WithDefault<
+		z.ZodArray<z.ZodObject<{ src: z.ZodString; alt: DefaultText }>>
+	>;
+	draft: DefaultFlag;
+};
+type SeriesFields = {
+	title: z.ZodString;
+	status: WithDefault<
+		z.ZodEnum<{ ongoing: "ongoing"; completed: "completed" }>
+	>;
+	defaultCategory: DefaultText;
+};
 
 /**
  * Post schema — used by both source repo (inline) and package mode users
  * (inline in their `src/content.config.ts`).
  */
-export const postSchema = z.object({
+export const postSchema: z.ZodObject<PostFields> = z.object({
 	title: z.string(),
 	published: z.date(),
 	publishedAt: z.date().optional(),
@@ -68,7 +134,7 @@ export const postSchema = z.object({
 });
 
 /** Schema for the short-form "moments" timeline. */
-export const momentSchema = z.object({
+export const momentSchema: z.ZodObject<MomentFields> = z.object({
 	published: z.date(),
 	pinned: z.boolean().optional().default(false),
 	location: z.string().optional().default(""),
@@ -88,33 +154,51 @@ export const momentSchema = z.object({
 });
 
 /** Schema for free-form spec pages (currently just `about.md`). */
-export const specSchema = z.object({});
+export const specSchema: z.ZodObject<Record<never, never>> = z.object({});
 
 /**
  * Schema for series entities. Each entry is one series; the Markdown body is
  * the optional overview rendered on the series page.
  */
-export const seriesSchema = z.object({
+export const seriesSchema: z.ZodObject<SeriesFields> = z.object({
 	title: z.string(),
 	status: z.enum(["ongoing", "completed"]).optional().default("ongoing"),
 	defaultCategory: z.string().optional().default(""),
 });
+
+type CollectionSchemas = {
+	posts: typeof postSchema;
+	moments: typeof momentSchema;
+	spec: typeof specSchema;
+	series: typeof seriesSchema;
+};
+
+/** Shared by the inline theme schemas and the package collection helper. */
+export type ThemeCollections = {
+	readonly [K in keyof CollectionSchemas]: CollectionConfig<
+		CollectionSchemas[K],
+		ReturnType<typeof glob>
+	>;
+};
 
 /**
  * Helper to create a collection definition with the standard glob loader.
  * Package mode users can import this if they need custom paths.
  */
 export function createCollection(
-	key: "posts" | "moments" | "spec" | "series",
+	key: keyof CollectionSchemas,
 	base: string,
-) {
+): CollectionConfig<
+	CollectionSchemas[keyof CollectionSchemas],
+	ReturnType<typeof glob>
+> {
 	const loaders = {
 		posts: glob({ base: `${base}/posts`, pattern: "**/*.{md,mdx}" }),
 		moments: glob({ base: `${base}/moments`, pattern: "**/*.md" }),
 		spec: glob({ base: `${base}/spec`, pattern: "**/*.{md,mdx}" }),
 		series: glob({ base: `${base}/series`, pattern: "**/*.md" }),
 	};
-	const schemas = {
+	const schemas: CollectionSchemas = {
 		posts: postSchema,
 		moments: momentSchema,
 		spec: specSchema,

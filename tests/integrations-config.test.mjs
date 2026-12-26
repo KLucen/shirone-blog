@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { ExpressiveCode } from "astro-expressive-code";
+import { visit } from "unist-util-visit";
 import {
 	expressiveCodeShared,
 	IMAGE_ENDPOINT_ROUTE,
@@ -114,6 +116,31 @@ describe("shared integrations config", () => {
 		// themes 和 plugins 故意不在这里：两侧的取值方式不同，见模块注释。
 		assert.ok(!("themes" in expressiveCodeShared));
 		assert.ok(!("plugins" in expressiveCodeShared));
+	});
+
+	it("highlights legacy fence names without changing their labels", async () => {
+		const renderer = new ExpressiveCode(expressiveCodeShared);
+		async function tokens(language, code) {
+			const { renderedGroupAst } = await renderer.render({ language, code });
+			let label;
+			let content;
+			visit(renderedGroupAst, "element", (node) => {
+				if (node.tagName === "pre") label = node.properties.dataLanguage;
+				if (node.tagName === "code") content = node.children;
+			});
+			assert.equal(label, language);
+			assert.ok(content?.length);
+			return content;
+		}
+		for (const [alias, code] of [
+			["Python", "print(42)"],
+			["SQL", "SELECT * FROM table_name"],
+			["Shell", "echo hello"],
+		]) {
+			const highlighted = await tokens(alias, code);
+			assert.deepEqual(highlighted, await tokens(alias.toLowerCase(), code));
+			assert.notDeepEqual(highlighted, await tokens("txt", code));
+		}
 	});
 
 	it("derives the svelte compiler options from the caller's dev flag", () => {

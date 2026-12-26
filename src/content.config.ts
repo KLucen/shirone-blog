@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import type { ThemeCollections } from "./integration/collections.ts";
 
 const postsCollection = defineCollection({
 	loader: glob({ base: "./src/content/posts", pattern: "**/*.{md,mdx}" }),
@@ -105,7 +106,7 @@ const momentsCollection = defineCollection({
 	}),
 });
 
-export const collections = {
+export const collections: ThemeCollections = {
 	posts: postsCollection,
 	spec: specCollection,
 	series: seriesCollection,

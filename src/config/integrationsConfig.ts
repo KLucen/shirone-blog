@@ -6,9 +6,9 @@
 
 import type mdx from "@astrojs/mdx";
 import type swup from "@swup/astro";
+import type { AstroUserConfig } from "astro";
 import type expressiveCode from "astro-expressive-code";
 import type icon from "astro-icon";
-import type { AstroUserConfig } from "astro";
 
 /**
  * 所有模式共享的集成选项。
@@ -115,7 +115,7 @@ export const swupOptions: NonNullable<Parameters<typeof swup>[0]> = {
  */
 export const swupForwardOptions = {
 	animateHistoryBrowsing: false,
-	skipPopStateHandling: (event: { state?: { url?: string } }) =>
+	skipPopStateHandling: (event: { state?: { url?: string } }): boolean =>
 		Boolean(event.state?.url?.includes("#")),
 };
 
@@ -148,6 +148,10 @@ export const expressiveCodeShared: Omit<
 	NonNullable<Parameters<typeof expressiveCode>[0]>,
 	"themes" | "plugins"
 > = {
+	// 旧文保留原始语言标签，仅让 Shiki 使用对应的内置语法。
+	shiki: {
+		langAlias: { Python: "python", SQL: "sql", Shell: "shellscript" },
+	},
 	defaultProps: {
 		wrap: true,
 		overridesByLang: {
@@ -194,11 +198,13 @@ export const expressiveCodeShared: Omit<
  *   `astro:config:setup` 的 `command` 参数判断，两侧取值方式不同，所以由调用方
  *   传进来。
  */
-export function svelteCompilerOptions(isDev: boolean) {
+export function svelteCompilerOptions(isDev: boolean): {
+	cssHash: (input: { css: string; hash: (s: string) => string }) => string;
+	warningFilter: () => boolean;
+} {
 	return {
 		// CSS-source hashing keeps SSR and client scope hashes stable after moves.
-		cssHash: ({ css, hash }: { css: string; hash: (s: string) => string }) =>
-			`svelte-${hash(css)}`,
+		cssHash: ({ css, hash }) => `svelte-${hash(css)}`,
 		// Keep repeated Svelte compiler diagnostics out of the dev terminal;
 		// check/build still surface the full warning set in CI.
 		warningFilter: () => !isDev,
@@ -250,7 +256,7 @@ export const viteBuildShared: NonNullable<
  * 根解析这些 id，看不见主题自己的嵌套依赖，列一个解析不了的 id 会让每次冷启动
  * 都刷一条警告。
  */
-export const prebundleSpecifiers = [
+export const prebundleSpecifiers: string[] = [
 	"mermaid",
 	"@panzoom/panzoom",
 	"overlayscrollbars",

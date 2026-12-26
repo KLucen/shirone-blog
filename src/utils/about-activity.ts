@@ -12,7 +12,7 @@ export const ACTIVITY_COLUMNS = 53;
 /** 每列 7 天，周日在最上 */
 export const ACTIVITY_ROWS = 7;
 /** 格子总数：371。输入长短都按这个几何收敛，缺数据只表现为更浅的格子 */
-export const ACTIVITY_CELL_TOTAL = ACTIVITY_COLUMNS * ACTIVITY_ROWS;
+export const ACTIVITY_CELL_TOTAL: number = ACTIVITY_COLUMNS * ACTIVITY_ROWS;
 /** 色阶下限（无贡献） */
 export const ACTIVITY_MIN_LEVEL = 0;
 /** 色阶上限：0–4 五级，与参考图 --about-level-* 一致 */
