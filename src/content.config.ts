@@ -14,7 +14,8 @@ const postsCollection = defineCollection({
 		pinned: z.boolean().optional().default(false),
 		draft: z.boolean().optional().default(false),
 		comment: z.boolean().optional().default(true),
-		description: z.string().optional().default(""),
+		// 空白摘要等价于未填写，列表、文章和订阅源共用该规则。
+		description: z.string().trim().optional().default(""),
 		image: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
