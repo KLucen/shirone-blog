@@ -33,18 +33,13 @@ import {
 	hasMarkdownSyntax,
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
+import { getPostRouteSlugs, initPostIdMap } from "@utils/permalink-utils";
 import { isEncryptedPost, postDescription } from "@utils/post-encryption";
-import { initPostIdMap } from "@utils/permalink-utils";
 import {
 	buildSeriesContexts,
 	type SeriesPostContext,
 } from "@utils/series-utils";
-import {
-	getDir,
-	getPostUrl,
-	getPostUrlBySlug,
-	removeFileExtension,
-} from "@utils/url-utils";
+import { getDir, getPostUrl, getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import katexStylesheet from "katex/dist/katex.css?url";
 import overlayScrollbarsStylesheet from "overlayscrollbars/overlayscrollbars.css?url";
@@ -98,7 +93,6 @@ export async function getStaticPaths() {
 	}[] = [];
 
 	for (const entry of blogEntries) {
-		const defaultSlug = removeFileExtension(entry.id);
 		const current = discoveryCandidates.find(
 			(candidate) => candidate.slug === entry.id,
 		);
@@ -112,30 +106,15 @@ export async function getStaticPaths() {
 					)
 				: { related: [], random: [] };
 
-		paths.push({
-			params: { slug: defaultSlug },
-			props: {
-				entry,
-				discovery,
-				series: seriesContexts.get(entry.id) ?? null,
-			},
-		});
-
-		if (entry.data.alias) {
-			let alias = entry.data.alias.replace(/^\/+/, "").replace(/\/+$/, "");
-			if (alias.startsWith("posts/")) {
-				alias = alias.replace(/^posts\//, "");
-			}
-			if (alias && alias !== defaultSlug) {
-				paths.push({
-					params: { slug: alias },
-					props: {
-						entry,
-						discovery,
-						series: seriesContexts.get(entry.id) ?? null,
-					},
-				});
-			}
+		for (const slug of getPostRouteSlugs(entry)) {
+			paths.push({
+				params: { slug },
+				props: {
+					entry,
+					discovery,
+					series: seriesContexts.get(entry.id) ?? null,
+				},
+			});
 		}
 	}
 
@@ -188,20 +167,23 @@ const authorAvatarUrl = shareOptions
 	? await resolveAsset(profileConfig.avatar ?? "")
 	: "";
 
-const effectiveDescription = postDescription(
-	entry.data,
-	remarkPluginFrontmatter.excerpt,
-	i18n(I18nKey.postEncryptedSummary),
-) || entry.data.title;
+const effectiveDescription =
+	postDescription(
+		entry.data,
+		remarkPluginFrontmatter.excerpt,
+		i18n(I18nKey.postEncryptedSummary),
+	) || entry.data.title;
 const ogImage = entry.data.image
 	? await resolveAsset(entry.data.image, imageBasePath)
 	: undefined;
 
 const canonicalPostUrl = getPostUrl(entry);
+const canonicalUrl = new URL(canonicalPostUrl, Astro.site ?? Astro.url);
 
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "BlogPosting",
+	url: canonicalUrl.href,
 	headline: entry.data.title,
 	description: effectiveDescription,
 	keywords: entry.data.tags,
@@ -222,7 +204,7 @@ const jsonLd = {
 };
 ---
 
-<MainGridLayout banner={entry.data.image} ogImage={ogImage} title={entry.data.title} description={effectiveDescription} bannerDate={formatDateToYYYYMMDD(entry.data.published)} lang={entry.data.lang} setOGTypeArticle={true} headings={effectiveHeadings} postCategory={entry.data.category || undefined} page="post" hasComments={postCommentEnabled}>
+<MainGridLayout banner={entry.data.image} ogImage={ogImage} canonicalUrl={canonicalUrl} title={entry.data.title} description={effectiveDescription} bannerDate={formatDateToYYYYMMDD(entry.data.published)} lang={entry.data.lang} setOGTypeArticle={true} headings={effectiveHeadings} postCategory={entry.data.category || undefined} page="post" hasComments={postCommentEnabled}>
     {hasMath && <link slot="head" rel="stylesheet" data-swup-optional="math" href={katexStylesheet} />}
     {hasMath && <link slot="head" rel="stylesheet" data-swup-optional="math" href={overlayScrollbarsStylesheet} />}
     {markdownStylesheetAssets.map(({ pack, css }) => <style is:inline slot="head" data-swup-optional={pack} set:html={css}></style>)}

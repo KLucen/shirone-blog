@@ -38,6 +38,7 @@ interface Props {
 	title?: string;
 	banner?: string;
 	ogImage?: string;
+	canonicalUrl?: URL;
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
@@ -54,9 +55,11 @@ const initialPage =
 // integration's `updateConfig()` — Astro snapshots the build origin in the
 // build constructor before the `astro:config:setup` hook runs. Derive the
 // absolute URL from `Astro.site` ourselves so og/twitter URLs stay correct.
-const canonicalUrl = Astro.site
-	? new URL(Astro.url.pathname + Astro.url.search, Astro.site)
-	: Astro.url;
+const canonicalUrl =
+	Astro.props.canonicalUrl ??
+	(Astro.site
+		? new URL(Astro.url.pathname + Astro.url.search, Astro.site)
+		: Astro.url);
 function getFirstBannerImage(source: BannerSourceValue | undefined): string {
 	if (!source) return "";
 	if (Array.isArray(source)) return source[0] || "";
@@ -126,6 +129,7 @@ const hasMonoFont =
 		<meta charset="UTF-8" />
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
+		{Astro.props.canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
 		<meta property="og:site_name" content={siteConfig.title}>
 		<meta property="og:url" content={canonicalUrl}>

@@ -173,6 +173,31 @@ export type PostLikeForPermalink = {
 	};
 };
 
+/** posts/[...slug] 始终保留原地址和可选别名。 */
+export function getPostRouteSlugs(post: {
+	id: string;
+	data: { alias?: string };
+}): string[] {
+	const slug = removeFileExtension(post.id);
+	const alias = post.data.alias
+		?.replace(/^\/+/, "")
+		.replace(/\/+$/, "")
+		.replace(/^posts\//, "");
+	return alias && alias !== slug ? [slug, alias] : [slug];
+}
+
+/** 根级 [...permalink] 只补充同一篇文章尚未注册的路径。 */
+export function getAdditionalPermalink(
+	post: PostLikeForPermalink & { id: string },
+): string | null {
+	if (!hasCustomPermalink(post) && !permalinkConfig.enable) return null;
+	const permalink = generatePermalinkSlug(post);
+	if (!permalink) return null;
+	return getPostRouteSlugs(post).some((slug) => `posts/${slug}` === permalink)
+		? null
+		: permalink;
+}
+
 /**
  * 生成 permalink 相对 slug（不含 leading/trailing slashes）
  */
