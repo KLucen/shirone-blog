@@ -33,6 +33,7 @@ import {
 	hasMarkdownSyntax,
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
+import { isEncryptedPost, postDescription } from "@utils/post-encryption";
 import { initPostIdMap } from "@utils/permalink-utils";
 import {
 	buildSeriesContexts,
@@ -143,9 +144,7 @@ export async function getStaticPaths() {
 
 const { entry, discovery, series } = Astro.props;
 const seriesCardAtTop = seriesConfig.cardPosition !== "bottom";
-const isEncrypted = Boolean(
-	entry.data.password && entry.data.password.trim().length > 0,
-);
+const isEncrypted = isEncryptedPost(entry.data);
 // 加密且隐藏首页内容的文章：元信息区已被加密徽标替代，系列卡同样不渲染，
 // 避免用系列名/相邻文章标题绕过元信息隐藏；功能关闭时同样不渲染
 const seriesCardVisible =
@@ -189,10 +188,11 @@ const authorAvatarUrl = shareOptions
 	? await resolveAsset(profileConfig.avatar ?? "")
 	: "";
 
-const effectiveDescription =
-	isEncrypted && entry.data.hideHomeContent
-		? i18n(I18nKey.postEncryptedSummary)
-		: entry.data.description || entry.data.title;
+const effectiveDescription = postDescription(
+	entry.data,
+	remarkPluginFrontmatter.excerpt,
+	i18n(I18nKey.postEncryptedSummary),
+) || entry.data.title;
 const ogImage = entry.data.image
 	? await resolveAsset(entry.data.image, imageBasePath)
 	: undefined;

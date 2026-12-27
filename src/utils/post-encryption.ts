@@ -16,3 +16,18 @@ export function isEncryptedPost(data: PostEncryptionData): boolean {
 	}
 	return hasPassword;
 }
+
+/** Never derive public metadata from encrypted body text, even for cached renders. */
+export function postDescription(
+	data: PostEncryptionData & {
+		description?: string;
+		hideHomeContent?: boolean;
+	},
+	excerpt: unknown,
+	encryptedSummary: string,
+): string {
+	const encrypted = isEncryptedPost(data);
+	if (encrypted && data.hideHomeContent !== false) return encryptedSummary;
+	if (data.description?.trim()) return data.description;
+	return !encrypted && typeof excerpt === "string" ? excerpt.trim() : "";
+}
