@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { resolveAnimeOptions } from "../../src/config/animeConfig.ts";
 import { animeData } from "../../src/data/anime.ts";
@@ -8,7 +10,10 @@ import {
 	sanitizeMediaUrl,
 	sortAnimeList,
 } from "../../src/utils/anime/normalize.ts";
-import { getAnimeList } from "../../src/utils/anime-data.ts";
+import {
+	getAnimeCollection,
+	getAnimeList,
+} from "../../src/utils/anime-data.ts";
 
 test.describe("Anime 数据源与配置解析契约", () => {
 	test("resolveAnimeOptions: 默认本地模式与配置安全解析", () => {
@@ -203,6 +208,38 @@ test.describe("Anime 数据源与配置解析契约", () => {
 		expect(resArray).not.toBeNull();
 		expect(resArray?.items.length).toBe(1);
 		expect(resArray?.items[0].title).toBe("Steins;Gate");
+	});
+
+	test("快照来源与真实抓取时间随列表一起返回，缺失时保留回退标记", async () => {
+		const directory = test.info().outputPath("snapshots");
+		await mkdir(directory, { recursive: true });
+		const options = {
+			enable: true,
+			source: { kind: "snapshot", file: "cached.json", fetchOnDev: false },
+			fallback: "local",
+			snapshot: { directory, staleAfterDays: 30, keepLastValid: true },
+		} as const;
+		const read = () => getAnimeCollection(options);
+		expect(await read()).toMatchObject({ source: "local", fallback: true });
+		const snapshot = {
+			provider: "bilibili",
+			accountRef: "never-render",
+			schemaVersion: 1,
+			items: [],
+		};
+		const file = join(directory, "cached.json");
+		await writeFile(file, JSON.stringify(snapshot));
+		expect(await read()).toEqual({ items: [], source: "bilibili" });
+		const fetchedAt = "2024-10-01T03:00:00Z";
+		await writeFile(file, JSON.stringify({ ...snapshot, fetchedAt }));
+		expect(await read()).toEqual({
+			source: "bilibili",
+			items: [],
+			fetchedAt: new Date(fetchedAt),
+			stale: true,
+		});
+		await writeFile(file, "[]");
+		expect(await read()).toEqual({ items: [], source: "snapshot" });
 	});
 
 	test("getAnimeList: 默认 local 数据与 fallback 机制", async () => {

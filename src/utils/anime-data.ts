@@ -1,7 +1,7 @@
 /**
  * 番剧数据接入层：数据源分发 + 状态呈现元数据。
  *
- * 页面只依赖 getAnimeList(): Promise<AnimeItem[]> —— 数据源差异被收敛在这里：
+ * 页面通过 getAnimeCollection 读取列表及来源，旧调用方可继续使用 getAnimeList。
  * - local：src/data/anime.ts 手写数据（默认，零外部依赖，极速稳定）；
  * - snapshot：读取 scripts/anime-sync.mjs 生成的本地脱敏快照（src/data/anime-snapshots/）；
  *   支持版本化 Envelope 封装，在快照丢失或异常时按配置回退至 local 或 empty，保证页面永不白屏；
@@ -21,10 +21,18 @@ import { ANIME_STATUS_META } from "./anime/status.ts";
 
 export { ANIME_STATUS_META };
 
+interface AnimeCollection {
+	items: AnimeItem[];
+	source: "local" | "empty" | "bilibili" | "bangumi" | "snapshot";
+	fallback?: boolean;
+	fetchedAt?: Date;
+	stale?: boolean;
+}
+
 async function fetchDevLiveSnapshot(
 	provider: "bangumi" | "bilibili",
 	options: ResolvedAnimeOptions,
-): Promise<AnimeItem[] | null> {
+): Promise<AnimeCollection | null> {
 	try {
 		console.log(`[anime-dev] Live fetching ${provider} data for dev server...`);
 		let rawItems: unknown[] = [];
@@ -102,7 +110,11 @@ async function fetchDevLiveSnapshot(
 			`[anime-dev] ✓ Live fetched ${sorted.length} items and updated ${filePath}`,
 		);
 
-		return sorted;
+		return {
+			items: sorted,
+			source: provider,
+			fetchedAt: new Date(envelope.fetchedAt),
+		};
 	} catch (error) {
 		const msg = error instanceof Error ? error.message : String(error);
 		console.warn(
@@ -119,14 +131,21 @@ async function fetchDevLiveSnapshot(
 export async function getAnimeList(
 	customOptions?: ResolvedAnimeOptions,
 ): Promise<AnimeItem[]> {
+	return (await getAnimeCollection(customOptions)).items;
+}
+
+/** 来源、抓取时间与实际采用的列表同读，避免重复读取快照或传递账号信息。 */
+export async function getAnimeCollection(
+	customOptions?: ResolvedAnimeOptions,
+): Promise<AnimeCollection> {
 	const options = customOptions ?? resolveAnimeOptions(animeConfig);
 
 	if (!options.enable) {
-		return [];
+		return { items: [], source: "empty" };
 	}
 
 	if (options.source.kind === "local") {
-		return animeData;
+		return { items: animeData, source: "local" };
 	}
 
 	if (options.source.kind === "snapshot") {
@@ -152,10 +171,8 @@ export async function getAnimeList(
 				options.source.fetchOnDev !== false &&
 				(provider === "bangumi" || provider === "bilibili")
 			) {
-				const liveItems = await fetchDevLiveSnapshot(provider, options);
-				if (liveItems && liveItems.length > 0) {
-					return liveItems;
-				}
+				const live = await fetchDevLiveSnapshot(provider, options);
+				if (live) return live;
 			}
 			return handleFallback(options, `Snapshot file not found: ${filePath}`);
 		}
@@ -171,12 +188,19 @@ export async function getAnimeList(
 				);
 			}
 
-			// 检查快照时效（仅在控制台输出构建提示，不破坏静态渲染）
+			const source = result.envelope?.provider;
+			const collection: AnimeCollection = {
+				items: result.items,
+				source:
+					source === "bilibili" || source === "bangumi" ? source : "snapshot",
+			};
 			if (result.envelope?.fetchedAt) {
 				const fetchedTime = new Date(result.envelope.fetchedAt).getTime();
 				if (!Number.isNaN(fetchedTime)) {
+					collection.fetchedAt = new Date(fetchedTime);
 					const ageDays = (Date.now() - fetchedTime) / (1000 * 60 * 60 * 24);
 					if (ageDays > options.snapshot.staleAfterDays) {
+						collection.stale = true;
 						console.warn(
 							`[anime] ⚠ Snapshot "${filename}" is stale (${Math.floor(ageDays)} days old, fetched at ${result.envelope.fetchedAt}). Run "pnpm anime:sync" to refresh.`,
 						);
@@ -201,7 +225,7 @@ export async function getAnimeList(
 				}
 			}
 
-			return result.items;
+			return collection;
 		} catch (error) {
 			const msg = error instanceof Error ? error.message : String(error);
 			return handleFallback(
@@ -211,16 +235,16 @@ export async function getAnimeList(
 		}
 	}
 
-	return animeData;
+	return { items: animeData, source: "local" };
 }
 
 function handleFallback(
 	options: ResolvedAnimeOptions,
 	reason: string,
-): AnimeItem[] {
+): AnimeCollection {
 	console.warn(`[anime] ⚠ ${reason}. Falling back to "${options.fallback}".`);
 	if (options.fallback === "local") {
-		return animeData;
+		return { items: animeData, source: "local", fallback: true };
 	}
-	return [];
+	return { items: [], source: "empty", fallback: true };
 }

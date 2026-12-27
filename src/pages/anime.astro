@@ -8,7 +8,9 @@ import I18nKey from "@i18n/i18nKey";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { animeConfig } from "@/config/animeConfig";
 import { resolveI18nText } from "@utils/i18n-utils";
-import { getAnimeList } from "../utils/anime-data";
+import { i18n } from "@i18n/translation";
+import { formatDateToYYYYMMDDHHmm } from "@utils/date-utils";
+import { getAnimeCollection } from "../utils/anime-data";
 
 if (!animeConfig.enable) {
 	return Astro.redirect("/404/");
@@ -17,9 +19,18 @@ if (!animeConfig.enable) {
 const pageTitle = resolveI18nText(animeConfig.title, I18nKey.anime);
 const pageDescription = resolveI18nText(animeConfig.description, I18nKey.animeBanner);
 
-const animes = await getAnimeList();
+const { items: animes, source, fallback, fetchedAt, stale } = await getAnimeCollection();
+const subtitle = [
+	pageDescription,
+	fallback && i18n(I18nKey.animeProviderUnavailable),
+	fallback && source === "local" && i18n(I18nKey.animeSourceLocal),
+	source === "bilibili" && i18n(I18nKey.animeSourceBilibili),
+	source === "bangumi" && i18n(I18nKey.animeSourceBangumi),
+	stale && i18n(I18nKey.animeProviderStale),
+	fetchedAt && i18n(I18nKey.statsUpdated) + " " + formatDateToYYYYMMDDHHmm(fetchedAt),
+].filter(Boolean).join(" · ");
 ---
 
 <MainGridLayout title={pageTitle} description={pageDescription} page="anime">
-    <AnimeSection animes={animes} title={pageTitle} subtitle={pageDescription} client:visible></AnimeSection>
+    <AnimeSection animes={animes} title={pageTitle} subtitle={subtitle} client:visible></AnimeSection>
 </MainGridLayout>

@@ -207,6 +207,27 @@
     margin: 0 !important;
   }
 
+  /* 窄屏下的两列对照表允许说明换行，多列表仍由外层处理横向滚动。 */
+  @media (max-width: 48rem) {
+    .markdown-table-scroll > table:has(> thead > tr > th:nth-child(2):last-child) {
+      width: 100%;
+
+      > tbody > tr > td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        vertical-align: top;
+
+        > code {
+          white-space: normal;
+        }
+      }
+
+      > tbody > tr > td:first-child {
+        min-width: 7em;
+      }
+    }
+  }
+
   /* --- 标题间距 --- */
   :is(h1, h2, h3) {
     margin-top: var(--m3e-space-4);

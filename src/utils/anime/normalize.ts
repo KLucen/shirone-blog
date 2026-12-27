@@ -292,7 +292,9 @@ export function parseAnimeSnapshot(
 				envelope: {
 					schemaVersion: 1,
 					provider: parsed.provider,
-					fetchedAt: parsed.fetchedAt || new Date().toISOString(),
+					// 旧快照可能没有时间。不能把本次页面构建时间当作抓取时间。
+					fetchedAt:
+						typeof parsed.fetchedAt === "string" ? parsed.fetchedAt : "",
 					accountRef: String(parsed.accountRef || ""),
 					items,
 				},
